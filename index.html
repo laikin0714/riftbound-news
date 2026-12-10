@@ -9,214 +9,270 @@
   body {
     background: #0f172a;
     color: #e2e8f0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
     line-height: 1.6;
-    padding: 20px 14px 48px;
+    padding: 16px;
     min-height: 100vh;
   }
-  .container { max-width: 860px; margin: 0 auto; }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
   header {
     text-align: center;
-    padding: 28px 16px 24px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 32px 16px 24px;
+    border-bottom: 2px solid #d4af37;
     margin-bottom: 28px;
   }
   h1 {
-    font-size: clamp(1.35rem, 5vw, 2.1rem);
-    letter-spacing: 1px;
+    font-size: clamp(1.5rem, 5vw, 2.6rem);
     font-weight: 800;
-    color: #f8fafc;
-    text-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #f5d76e, #d4af37, #b8860b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    margin-bottom: 10px;
   }
-  h1 .gold { color: #d4af37; }
-  .update-time {
-    margin-top: 10px;
-    font-size: 0.82rem;
+  .subtitle {
+    font-size: 0.85rem;
     color: #94a3b8;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
   }
-  .update-time .dot {
-    display: inline-block;
-    width: 7px; height: 7px;
-    background: #22c55e;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
-    box-shadow: 0 0 8px #22c55e;
+  .subtitle .time {
+    color: #f5d76e;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 800px) {
+    .grid { grid-template-columns: 1fr 1fr; }
   }
   .card {
-    background: #131c31;
-    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: #1e293b;
+    border: 1px solid #d4af37;
     border-radius: 10px;
-    padding: 18px 18px 8px;
-    margin-bottom: 22px;
-    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+    padding: 20px;
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.15), 0 8px 24px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 12px 32px rgba(212, 175, 55, 0.12);
   }
   .card h2 {
-    font-size: 1.05rem;
-    color: #d4af37;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px dashed rgba(212, 175, 55, 0.25);
+    font-size: 1.15rem;
+    color: #f5d76e;
+    border-left: 4px solid #d4af37;
+    padding-left: 10px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
   }
-  .item {
-    padding: 10px 0 12px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  .news-item {
+    padding: 12px 0;
+    border-bottom: 1px dashed #334155;
   }
-  .item:last-child { border-bottom: none; }
-  .item .headline {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #f1f5f9;
-    margin-bottom: 4px;
-  }
-  .item .desc {
-    font-size: 0.83rem;
-    color: #94a3b8;
-    margin-bottom: 6px;
-  }
-  .item a.source {
-    display: inline-block;
-    font-size: 0.76rem;
-    color: #93c5fd;
+  .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .news-item a {
+    color: #e2e8f0;
     text-decoration: none;
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    border-radius: 4px;
-    padding: 2px 8px;
-    transition: all 0.2s ease;
-    word-break: break-all;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-block;
+    transition: color 0.2s ease;
   }
-  .item a.source:hover {
-    background: rgba(147, 197, 253, 0.12);
-    color: #bfdbfe;
-    border-color: rgba(147, 197, 253, 0.7);
+  .news-item a:hover { color: #f5d76e; }
+  .news-item a::after {
+    content: " ↗";
+    font-size: 0.75rem;
+    color: #d4af37;
+  }
+  .news-item .desc {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 4px;
   }
   .tag {
     display: inline-block;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    padding: 1px 7px;
-    border-radius: 3px;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(212, 175, 55, 0.15);
+    color: #f5d76e;
+    border: 1px solid rgba(212, 175, 55, 0.4);
     margin-right: 6px;
-    vertical-align: 1px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
   }
-  .tag.t1 { background: rgba(212, 175, 55, 0.18); color: #d4af37; }
-  .tag.new { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
-  .tag.hot { background: rgba(239, 68, 68, 0.15); color: #f87171; }
   footer {
     text-align: center;
-    font-size: 0.72rem;
+    margin-top: 36px;
+    padding: 20px;
+    font-size: 0.75rem;
     color: #475569;
-    margin-top: 32px;
-    letter-spacing: 0.5px;
+    border-top: 1px solid #1e293b;
   }
+  footer .gold { color: #d4af37; }
 </style>
 </head>
 <body>
 <div class="container">
-
   <header>
-    <h1>RIFTBOUND TCG <span class="gold">每日情報中心</span></h1>
-    <div class="update-time"><span class="dot"></span>更新時間：2026-12-10 17:01（澳門時間）</div>
+    <h1>RIFTBOUND TCG 每日情報中心</h1>
+    <div class="subtitle">更新時間：<span class="time">2026-12-10 17:02</span>（澳門時間）</div>
   </header>
 
-  <!-- 板塊一 -->
-  <section class="card">
-    <h2>🏆 最新賽事與 Meta 趨勢</h2>
+  <div class="grid">
 
-    <div class="item">
-      <div class="headline"><span class="tag t1">META</span>Radiance 環境 Meta Tier List 持續更新（Week 2）</div>
-      <div class="desc">Riftbound.gg 已為 Set 5 Radiance 全球發售更新 Tier List，並保留 Set 4 Vendetta 最終版本供對照；每週發布 Meta Report 解析牌組升降。</div>
-      <a class="source" href="https://riftbound.gg/tier-list" target="_blank">riftbound.gg/tier-list</a>
-    </div>
+    <!-- 最新賽事與 Meta 趨勢 -->
+    <section class="card">
+      <h2>🏆 最新賽事與 Meta 趨勢</h2>
 
-    <div class="item">
-      <div class="headline"><span class="tag new">NEW</span>S5 青島區域公開賽等多場賽事結果出爐（RAD POSTBAN）</div>
-      <div class="desc">riftDecks 收錄 2026-12-06 青島 City League Special Event 系列、Convergence V 線上賽，以及韓國 Major、新加坡 Comic Con 等賽事 Top 8 牌表。</div>
-      <a class="source" href="https://riftdecks.com" target="_blank">riftdecks.com</a>
-    </div>
+      <div class="news-item">
+        <span class="tag">META</span>
+        <a href="https://riftbound.gg/tier-list" target="_blank">Radiance 賽季第 2 週 Meta Tier List 出爐</a>
+        <div class="desc">Set 5 Radiance 全球上市後首份完整梯度表，各 Legend 依 Tier 1–5 排名並附賽事數據。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline">Riftbound Zone 賽事：Osijek Showdown Series 169 人參賽</div>
-      <div class="desc">nabadac23 於 169 人賽場奪冠；站內同步維護世界／歐洲／義大利排名與 Radiance 賽季 Rating。</div>
-      <a class="source" href="https://riftbound.zone/en" target="_blank">riftbound.zone/en</a>
-    </div>
-  </section>
+      <div class="news-item">
+        <span class="tag">賽事</span>
+        <a href="https://riftdecks.com" target="_blank">S5 青島區域公開賽（City League Special Event）</a>
+        <div class="desc">12 月 6 日開打，A/B/C 三場分組賽合計逾 340 名玩家參賽，屬 RAD POSTBAN 環境。</div>
+      </div>
 
-  <!-- 板塊二 -->
-  <section class="card">
-    <h2>🃏 熱門新構築牌組</h2>
+      <div class="news-item">
+        <span class="tag">賽事</span>
+        <a href="https://riftdecks.com" target="_blank">Riftbound Korea Major（Origins）主賽事</a>
+        <div class="desc">12 月 5 日由 Asmodee Korea OP 主辦，518 名玩家齊聚，Origins 環境焦點賽事。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline"><span class="tag hot">TOP</span>當前 Meta 最常出場 Legend：Seraphine、Evelynn、Riven 領先</div>
-      <div class="desc">riftDecks 統計：Seraphine, Starry-Eyed Songstress（2,149 副，7.9%）、Evelynn, Agony's Embrace（2,114 副，7.8%）、Riven, The Exile（1,845 副，6.8%）、Kai'Sa, Daughter of the Void（1,246 副，5%）。</div>
-      <a class="source" href="https://riftdecks.com" target="_blank">riftdecks.com</a>
-    </div>
+      <div class="news-item">
+        <span class="tag">賽事</span>
+        <a href="https://riftdecks.com" target="_blank">台灣區域資格賽主賽事（Taiwan Regional Qualifier）</a>
+        <div class="desc">436 名玩家參與 Spiritforged 環境，決定後續國際賽事晉級席位。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline">每日更新錦標賽牌表：Azir、Irelia、Master Yi 近期奪冠</div>
-      <div class="desc">riftbound.one /decklists 每日彙整賽事 Top Cut，含完整 Legend、Champion、主牌、Battlefields、符文與備牌，並附 TCGplayer 購買連結。近期冠軍包含 Azir（CCS $5,000）、Irelia（BSTR $10k）、Master Yi（Secret Base Unleashed Showdown）。</div>
-      <a class="source" href="https://www.riftbound.one/decklists" target="_blank">riftbound.one/decklists</a>
-    </div>
+      <div class="news-item">
+        <span class="tag">META</span>
+        <a href="https://riftbound.zone/en" target="_blank">Osijek Showdown Series：nabadac23 奪 169 人賽事冠軍</a>
+        <div class="desc">Riftbound Zone 最新報導，歐洲賽區本週焦點戰報與賽後環境觀察。</div>
+      </div>
+    </section>
 
-    <div class="item">
-      <div class="headline">Post-Ban Radiance 牌組指南集中上線</div>
-      <div class="desc">Riftbound.gg 陸續推出 Nasus、Evelynn、Akali、Riven、Orianna、Master Yi、Ornn、Kai'Sa、Rek'Sai、Jayce 等 Legend 的「Best Decks & Cards」Radiance Post-Ban 更新。</div>
-      <a class="source" href="https://riftbound.gg" target="_blank">riftbound.gg</a>
-    </div>
-  </section>
+    <!-- 熱門新構築牌組 -->
+    <section class="card">
+      <h2>🃏 熱門新構築牌組</h2>
 
-  <!-- 板塊三 -->
-  <section class="card">
-    <h2>📢 官方公告與新卡消息</h2>
+      <div class="news-item">
+        <span class="tag">TOP 5</span>
+        <a href="https://riftdecks.com" target="_blank">Seraphine, Starry-Eyed Songstress — 2,149 副牌組（7.9%）</a>
+        <div class="desc">當前 Meta 最熱門 Legend，平均造價約 $88，賽場佔有率居冠。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline">Unleashed 環境分析：5 月 8 日上線，帶來 XP、Hunt、Ambush 與首個 Ultimate 稀有度</div>
-      <div class="desc">新增 12 位 Champion、Spiritforged 階級延續，並公布貫穿 7 月的四場區域資格賽規劃。</div>
-      <a class="source" href="https://www.riftbound.one" target="_blank">riftbound.one</a>
-    </div>
+      <div class="news-item">
+        <span class="tag">TOP 5</span>
+        <a href="https://riftdecks.com" target="_blank">Evelynn, Agony's Embrace — 2,114 副牌組（7.8%）</a>
+        <div class="desc">緊追其後，平均造價約 $195，高造價但穩定度極佳。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline">Riftbound 簡介：Riot Games 官方 LoL TCG，與 Universus Games 共同發行</div>
-      <div class="desc">首個補充包 Origins 於 2025 年 10 月推出；實體對戰卡牌透過標準通路與本地桌遊店販售，官方賽事可於 Riftbound event locator 查詢。</div>
-      <a class="source" href="https://www.riftbound.one" target="_blank">riftbound.one</a>
-    </div>
+      <div class="news-item">
+        <span class="tag">TOP 5</span>
+        <a href="https://riftdecks.com" target="_blank">Riven, The Exile — 1,845 副牌組（6.8%）</a>
+        <div class="desc">平均造價約 $200，進攻型構築代表，高階賽事常見。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline">Convergence Fest 2026 資訊公開</div>
-      <div class="desc">Riftbound.gg 整理 Convergence Fest 2026 完整活動情報，並發布 Gift of the Rift Bundle 與 Graded Cards 價格專區。</div>
-      <a class="source" href="https://riftbound.gg" target="_blank">riftbound.gg</a>
-    </div>
-  </section>
+      <div class="news-item">
+        <span class="tag">TOP 5</span>
+        <a href="https://riftdecks.com" target="_blank">Kai'Sa, Daughter of the Void — 1,246 副牌組（5%）</a>
+        <div class="desc">Void 體系核心 Legend，中速構築持續在 Top Cut 現身。</div>
+      </div>
 
-  <!-- 板塊四 -->
-  <section class="card">
-    <h2>💬 社群熱門討論</h2>
+      <div class="news-item">
+        <span class="tag">冠軍</span>
+        <a href="https://www.riftbound.one/decklists" target="_blank">Azir, Emperor of the Sands — CCS $25,000 邀請賽資格賽冠軍</a>
+        <div class="desc">7 月 26 日 CCS 系列賽奪冠牌組，另有 Irelia、Reksai 等多副高勝率構築可查。</div>
+      </div>
+    </section>
 
-    <div class="item">
-      <div class="headline">r/RiftboundTCG 每週 Meta 討論串</div>
-      <div class="desc">社群每週整理勝率與賽事名次；Mobalytics Top Decks 與 TCGFan Meta 分析亦同步追蹤各系列牌組表現，Riot Piltover Archive 會轉貼奪冠牌表。</div>
-      <a class="source" href="https://www.riftbound.one" target="_blank">riftbound.one</a>
-    </div>
+    <!-- 官方公告與新卡消息 -->
+    <section class="card">
+      <h2>📢 官方公告與新卡消息</h2>
 
-    <div class="item">
-      <div class="headline">牌組構築工具討論：官方 Piltover Archive 與社群替代方案</div>
-      <div class="desc">riftbound.one 的拖放式 Builder 開發中（/builder）；官方選項為 Riot Piltover Archive，Magical Meta 與 Riftbound.gg 為熱門社群構築工具。</div>
-      <a class="source" href="https://www.riftbound.one" target="_blank">riftbound.one</a>
-    </div>
+      <div class="news-item">
+        <span class="tag">新系列</span>
+        <a href="https://www.riftbound.one" target="_blank">Unleashed 系列 5 月 8 日推出：XP、Hunt、Ambush 與首張 Ultimate 稀有度</a>
+        <div class="desc">新增 12 位英雄、Spiritforged 分層延續，並影響 7 月前四場區域資格賽環境。</div>
+      </div>
 
-    <div class="item">
-      <div class="headline">TCG Collector Tools：社群整理 Top Decks 與 Archetypes</div>
-      <div class="desc">彙整真實賽事牌組，如 Defiant Dance／Discipline 組合、Bellows Breath／Deadly Flourish 快攻、Kai'Sa 搭配 Ferrous Forerunner 等 archetype 動向。</div>
-      <a class="source" href="https://riftboundcollectortools.com/meta" target="_blank">riftboundcollectortools.com/meta</a>
-    </div>
-  </section>
+      <div class="news-item">
+        <span class="tag">系列</span>
+        <a href="https://riftbound.gg/tier-list" target="_blank">Set 5 — Radiance 全球正式上市</a>
+        <div class="desc">Meta Tier List 已同步更新至 Radiance 環境，舊 Vendetta 梯度表保留供對照。</div>
+      </div>
 
-  <footer>RIFTBOUND TCG 每日自動情報站 · 資料來源為公開社群與賽事網站</footer>
+      <div class="news-item">
+        <span class="tag">商品</span>
+        <a href="https://riftbound.gg" target="_blank">Riftbound Gift of the Rift 禮盒情報公開</a>
+        <div class="desc">官方周邊禮盒內容、售價與購買通路總整理。</div>
+      </div>
 
+      <div class="news-item">
+        <span class="tag">商品</span>
+        <a href="https://riftbound.zone/en" target="_blank">Riftbound × T1 世界冠軍聯名系列：卡牌、價格與抽選資訊</a>
+        <div class="desc">與 T1 戰隊聯名收藏卡完整公開，含定價與購買方式說明。</div>
+      </div>
+
+      <div class="news-item">
+        <span class="tag">賽事</span>
+        <a href="https://riftbound.gg" target="_blank">Convergence Fest 2026：你需要知道的一切</a>
+        <div class="desc">官方大型線下活動完整資訊，含賽程、場地與參與方式。</div>
+      </div>
+    </section>
+
+    <!-- 社群熱門討論 -->
+    <section class="card">
+      <h2>💬 社群熱門討論</h2>
+
+      <div class="news-item">
+        <span class="tag">Reddit</span>
+        <a href="https://www.reddit.com/r/RiftboundTCG" target="_blank">r/RiftboundTCG 每週 Meta 討論串</a>
+        <div class="desc">玩家即時追蹤勝率與賽事成績，並轉貼 Piltover Archive 冠軍牌組。</div>
+      </div>
+
+      <div class="news-item">
+        <span class="tag">牌組</span>
+        <a href="https://riftbound.gg" target="_blank">Evelynn, Agony's Embrace 攻略：最佳牌組與卡牌（Radiance Post-Ban 更新）</a>
+        <div class="desc">社群熱議的高人氣 Legend 完整攻略，含禁卡後調整建議。</div>
+      </div>
+
+      <div class="news-item">
+        <span class="tag">牌組</span>
+        <a href="https://riftbound.gg" target="_blank">Nasus, Curator of the Sands 攻略：Radiance Post-Ban 更新</a>
+        <div class="desc">沙漠守衛者最新構築思路與對局分析，社群討論度持續攀升。</div>
+      </div>
+
+      <div class="news-item">
+        <span class="tag">工具</span>
+        <a href="https://www.riftbound.one" target="_blank">官方牌組構築器 Piltover Archive 與社群替代方案討論</a>
+        <div class="desc">本站 /builder 開發中；官方 Piltover Archive、Magical Meta、Riftbound.gg 為熱門選擇。</div>
+      </div>
+
+      <div class="news-item">
+        <span class="tag">收藏</span>
+        <a href="https://riftbound.zone/en" target="_blank">$100,000 的一張卡：Miss Fortune 1/1 成 Riftbound 最貴收藏</a>
+        <div class="desc">社群熱議的頂級收藏品，另提及倫敦 $250,000 交易案。</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <span class="gold">RIFTBOUND TCG 每日情報中心</span> · 資料來源：riftbound.one / riftdecks.com / riftbound.gg / riftbound.zone · 僅供參考
+  </footer>
 </div>
 </body>
 </html>
