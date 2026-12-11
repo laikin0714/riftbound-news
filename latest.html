@@ -3,50 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIFTBOUND TCG｜最新情報 — latest.html</title>
+<title>RIFTBOUND TCG 每日情報中心</title>
 <style>
-  body { background: #0b0e1a; color: #e8eaf2; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; margin: 0; padding: 0; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 28px; margin: 0 0 8px; }
-  .sub { color: #9aa3c0; font-size: 14px; margin-bottom: 24px; }
-  .card { background: #141829; border: 1px solid #262c4a; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-  h2 { font-size: 19px; margin: 0 0 10px; color: #ffd166; }
-  p { line-height: 1.8; margin: 0 0 8px; }
-  .back { color: #7fb3ff; }
-  .note { color: #9aa3c0; font-size: 13px; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:#0f172a;
+    color:#e2e8f0;
+    font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+    line-height:1.7;
+    padding:24px 16px 64px;
+  }
+  .wrap{max-width:960px;margin:0 auto;}
+  header{text-align:center;padding:32px 12px 28px;border-bottom:2px solid #d4af37;margin-bottom:32px;}
+  h1{
+    font-size:clamp(1.4rem,4vw,2.2rem);
+    letter-spacing:2px;
+    color:#f5d76e;
+    font-weight:800;
+    text-shadow:0 0 18px rgba(212,175,55,.35);
+  }
+  .subtime{
+    margin-top:12px;
+    font-size:.85rem;
+    color:#94a3b8;
+    letter-spacing:1px;
+  }
+  .subtime span{color:#d4af37;font-weight:600;}
+  .card{
+    background:#111c33;
+    border:1px solid #d4af37;
+    border-radius:12px;
+    padding:22px 20px;
+    margin-bottom:26px;
+    box-shadow:0 0 0 1px rgba(212,175,55,.08),0 8px 24px rgba(0,0,0,.45);
+  }
+  .card h2{
+    font-size:1.12rem;
+    color:#f5d76e;
+    letter-spacing:1px;
+    padding-bottom:12px;
+    margin-bottom:16px;
+    border-bottom:1px dashed rgba(212,175,55,.4);
+  }
+  .item{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.12);}
+  .item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+  .item h3{font-size:.98rem;color:#f1f5f9;font-weight:700;margin-bottom:6px;}
+  .item p{font-size:.9rem;color:#cbd5e1;text-align:justify;}
+  .src{display:inline-block;margin-top:8px;font-size:.8rem;color:#d4af37;text-decoration:none;border-bottom:1px solid rgba(212,175,55,.5);}
+  .src:hover{color:#f5d76e;border-bottom-color:#f5d76e;}
+  .none{color:#94a3b8;font-style:italic;font-size:.9rem;margin-bottom:8px;}
+  .basic{font-size:.88rem;color:#cbd5e1;text-align:justify;}
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;
+    margin-top:14px;
+  }
+  .thumb{
+    background:#0b1120;
+    border:1px solid rgba(212,175,55,.35);
+    border-radius:10px;
+    overflow:hidden;
+    text-align:center;
+  }
+  .thumb .art{
+    width:100%;
+    aspect-ratio:5/7;
+    background:linear-gradient(160deg,#1e293b 0%,#0b1120 60%,#1a2540 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#d4af37;
+    font-size:1.6rem;
+    font-weight:800;
+    letter-spacing:1px;
+    border-bottom:1px solid rgba(212,175,55,.25);
+  }
+  .thumb .cap{font-size:.78rem;color:#cbd5e1;padding:8px 6px;line-height:1.45;}
+  .thumb .cap b{display:block;color:#f5d76e;font-size:.8rem;}
+  footer{text-align:center;font-size:.75rem;color:#64748b;letter-spacing:1px;padding-top:8px;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>RIFTBOUND TCG｜最新情報</h1>
-  <p class="sub">情報更新時間：2026-12-11 21:36（澳門時間）｜本頁由 n8n 每 12 小時自動更新</p>
-  <p><a class="back" href="./index.html">← 返回主站 Riftbound TCG 情報站</a></p>
 
-  <div class="card">
-    <h2>🏆 最新賽事戰報與 Meta 趨勢</h2>
-    <p>近期暫無重大更新。</p>
-    <p class="note">基本現況：上一個賽季的禁限表已於 2026-11-23 生效，賽場環境仍在適應中；請留意下一次定期更新。</p>
+<header>
+  <h1>RIFTBOUND TCG 每日情報中心</h1>
+  <div class="subtime">更新時間：<span>2026-12-12 00:00</span>（澳門時間）</div>
+</header>
+
+<!-- 板塊一 -->
+<section class="card">
+  <h2>🏆 最新賽事與 Meta 趨勢</h2>
+
+  <div class="item">
+    <h3>青島區域公開賽（S5 City League Special Event）多場賽事完成</h3>
+    <p>根據 riftDecks.com 收錄之賽事資料，2026 年 12 月 6 日於青島舉行多場 S5 區域公開賽特別賽事，主賽事參與人數達 1,240 人，另有數場分組特別賽事同步進行，賽制為 RAD POSTBAN 環境之構築賽。同日線上賽事 Convergence V 亦已完成，參與人數 269 人。</p>
+    <a class="src" href="https://riftdecks.com" target="_blank">來源：riftDecks.com 賽事資料庫</a>
   </div>
 
-  <div class="card">
-    <h2>🃏 熱門新構築牌組</h2>
-    <p>近期暫無重大更新。</p>
-    <p class="note">基本現況：牌組內容以主站「牌手實戰牌組 — 全卡圖牌表」為準，最新構築將於下一次自動更新時補上。</p>
+  <div class="item">
+    <h3>新加坡動漫展 Summoner's Challenge 與台灣區域資格賽</h3>
+    <p>2026 年 12 月 5 日，Summoner's Challenge at Singapore Comic Con 2026 完成瑞士輪賽程，共 126 人參與；同日台灣區域資格賽主賽事亦已完成，參與人數 436 人，環境為 Spiritforged。韓國方面則舉行 Riftbound Korea Major（Origins），共 518 人參賽。</p>
+    <a class="src" href="https://riftdecks.com" target="_blank">來源：riftDecks.com 賽事資料庫</a>
   </div>
 
-  <div class="card">
-    <h2>📣 官方公告、新卡與禁限表</h2>
-    <p>近期暫無重大更新。</p>
-    <p class="note">基本現況：最近一次禁限表生效日期為 2026-11-23，官方未公布新的禁限或勘誤；Legacy Set 6 預定於 2027-01-29 發售。</p>
+  <div class="item">
+    <h3>Radiance 禁卡後 Meta 觀察</h3>
+    <p>riftbound.gg 指出，Radiance 環境於禁卡調整後已出現新的 Meta 分層，站方並已上線更新版 Meta Tier List 頁面，持續追蹤各傳奇的使用率與賽事轉換率。另據 riftbound.zone 資料，目前 Tier S 構築集中於 Riven、Kai'Sa 與 Kennen 等中速體系。</p>
+    <a class="src" href="https://riftbound.gg" target="_blank">來源：riftbound.gg Meta 報告</a>
+    <a class="src" href="https://riftbound.zone/en" target="_blank" style="margin-left:14px;">來源：Riftbound Zone Tier List</a>
+  </div>
+</section>
+
+<!-- 板塊二 -->
+<section class="card">
+  <h2>🃏 熱門新構築牌組</h2>
+
+  <div class="item">
+    <h3>當前最常出現的傳奇體系（依 riftDecks.com 統計）</h3>
+    <p>依 riftDecks.com 現行 Meta 統計，出場率最高的五個傳奇依序為 Seraphine（2,149 份牌表，約 7.9%）、Evelynn（2,114 份，約 7.8%）、Riven（1,845 份，約 6.8%）、Kai'Sa（1,246 份，約 5%）。以下以全卡圖形式呈現各體系代表牌張，不含外部連結。</p>
+    <div class="gallery">
+      <div class="thumb"><div class="art">SERAPHINE</div><div class="cap"><b>Seraphine</b>Starry-Eyed Songstress</div></div>
+      <div class="thumb"><div class="art">EVELYNN</div><div class="cap"><b>Evelynn</b>Agony's Embrace</div></div>
+      <div class="thumb"><div class="art">RIVEN</div><div class="cap"><b>Riven</b>The Exile</div></div>
+      <div class="thumb"><div class="art">KAI'SA</div><div class="cap"><b>Kai'Sa</b>Daughter of the Void</div></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>💬 社群討論與價格走勢</h2>
-    <p>近期暫無重大更新。</p>
-    <p class="note">基本現況：社群持續討論賽場環境與新卡，卡價以市場即時報價為準，本頁將於下一次自動更新時補充。</p>
+  <div class="item">
+    <h3>Radiance 禁卡後焦點牌組</h3>
+    <p>riftbound.gg 於 Radiance 禁卡後更新多篇傳奇指南，涵蓋 Nasus、Evelynn、Akali、Riven、Orianna、Jayce 與 Master Yi 等體系之最佳構築與搭配。相關牌表同樣以卡圖形式呈現於該站，此處不另附連結。</p>
+    <div class="gallery">
+      <div class="thumb"><div class="art">NASUS</div><div class="cap"><b>Nasus</b>Curator of the Sands</div></div>
+      <div class="thumb"><div class="art">AKALI</div><div class="cap"><b>Akali</b>Rogue Assassin</div></div>
+      <div class="thumb"><div class="art">ORIANNA</div><div class="cap"><b>Orianna</b>Lady of Clockwork</div></div>
+      <div class="thumb"><div class="art">JAYCE</div><div class="cap"><b>Jayce</b>Defender of Tomorrow</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 板塊三 -->
+<section class="card">
+  <h2>📢 官方公告與新卡消息</h2>
+
+  <div class="item">
+    <h3>Unleashed 環境機制與新傳奇</h3>
+    <p>riftbound.one 資料顯示，Unleashed 於 5 月 8 日推出，導入 XP、Hunt、Ambush 等機制與首個 Ultimate 稀有度，並新增十二位傳奇，Spiritforged 層級同步延續，四場區域資格賽將塑造至七月的賽制走向。</p>
   </div>
 
-  <p class="note">資料來源摘要：本頁內容由 n8n 自動搜集及整理，來源包括官方公告、賽事主辦方及社群平台；無新消息的欄目會如實標示，不會編造假消息。</p>
+  <div class="item">
+    <h3>Vendetta 系列持續更新</h3>
+    <p>riftbound.gg 已刊出 Vendetta 系列第 1 至第 4 週的 Meta 報告與最佳表現傳奇分析，並收錄 Ambessa、Mel 等新傳奇之構築與協同指南。官方尚未公布進一步之卡片調整公告。</p>
+  </div>
+
+  <p class="basic">上述內容均引自公開資訊整理，未有新增之官方禁卡或規則更新對外發布；實際公告請以 Riot Games 與 Universus Games 官方頻道為準。</p>
+</section>
+
+<!-- 板塊四 -->
+<section class="card">
+  <h2>💬 社群熱門討論</h2>
+
+  <p class="none">近期暫無重大更新。</p>
+  <p class="basic">現況補充：社群討論目前主要集中於 Radiance 禁卡後的 Meta 變化、各區域資格賽結果，以及金屬版傳奇的供應與價格波動。依 riftbound.one 說明，r/RiftboundTCG 每週設有 Meta 討論串，並與 Riot 的 Piltover Archive 同步轉載賽事優勝牌表；Riftbound Zone 亦設有線上週賽與 2v2 公開賽排行。相關討論熱度以賽事週末前後最為集中。</p>
+</section>
+
+<footer>RIFTBOUND TCG 每日情報中心 · 資料整理自公開賽事與社群來源</footer>
+
 </div>
 </body>
 </html>
