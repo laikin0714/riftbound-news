@@ -8,486 +8,299 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg-deep:#070a14;
-    --bg-mid:#0b1020;
-    --card-top:#11182c;
-    --card-bottom:#151e36;
-    --border:#24304f;
-    --text-main:#eef2ff;
-    --text-sub:#9aa7c7;
-    --text-dim:#6f7da3;
-    --gold:#c8aa6e;
-    --gold-light:#f0d48a;
-    --cyan:#38e1ff;
-    --purple:#a78bfa;
-    --red:#f87171;
-    --green:#4ade80;
-    --orange:#fb923c;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, #070a14 0%, #0b1020 100%);
+    color: #eef2ff;
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.7;
+    padding: 20px 14px 60px;
+    min-height: 100vh;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:linear-gradient(180deg,var(--bg-deep) 0%,var(--bg-mid) 100%);
-    background-attachment:fixed;
-    color:var(--text-main);
-    font-family:"Noto Sans TC","Chakra Petch",sans-serif;
-    font-size:15px;
-    line-height:1.75;
-    padding:24px 16px 56px;
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:960px;margin:0 auto;}
+  .wrap { max-width: 980px; margin: 0 auto; }
 
-  /* ── 頂部 ── */
-  .topbar{
-    display:flex;justify-content:space-between;align-items:center;
-    flex-wrap:wrap;gap:10px;
-    margin-bottom:22px;
+  /* 頂部 */
+  header.top { text-align: center; padding: 28px 0 20px; }
+  .top-link {
+    display: inline-block; font-size: 12px; color: #9aa7c7;
+    text-decoration: none; border: 1px solid #24304f;
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
+    transition: .2s;
   }
-  .backlink{
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    font-size:13px;letter-spacing:.08em;
-    color:var(--cyan);text-decoration:none;
-    border:1px solid var(--border);
-    padding:6px 14px;border-radius:999px;
-    background:rgba(56,225,255,.06);
-    transition:.2s;
+  .top-link:hover { color: #38e1ff; border-color: #38e1ff; }
+  h1.main-title {
+    font-family: 'Chakra Petch', 'Noto Sans TC', sans-serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #f0d48a, #c8aa6e 60%, #f0d48a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
   }
-  .backlink:hover{background:rgba(56,225,255,.16);border-color:var(--cyan);}
-  .badge-live{
-    display:inline-flex;align-items:center;gap:7px;
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    font-size:12px;letter-spacing:.1em;color:var(--green);
-    border:1px solid rgba(74,222,128,.35);
-    background:rgba(74,222,128,.08);
-    padding:5px 13px;border-radius:999px;
+  .update-time {
+    font-size: 13px; color: #6f7da3; letter-spacing: .5px;
   }
-  .dot{
-    width:7px;height:7px;border-radius:50%;background:var(--green);
-    box-shadow:0 0 8px var(--green);
-    animation:pulse 1.8s infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .update-time span { color: #38e1ff; }
 
-  header.hero{
-    text-align:center;
-    padding:34px 18px 30px;
-    border:1px solid var(--border);
-    border-radius:16px;
-    background:
-      radial-gradient(circle at 50% 0%,rgba(200,170,110,.13),transparent 62%),
-      linear-gradient(180deg,var(--card-top),var(--card-bottom));
-    margin-bottom:26px;
-    position:relative;
-    overflow:hidden;
+  /* 卡片 */
+  .card {
+    background: linear-gradient(160deg, #11182c 0%, #151e36 100%);
+    border: 1px solid #24304f;
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-top: 22px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.35);
   }
-  header.hero::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
-    opacity:.7;
+  .card-head {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 12px; margin-bottom: 16px;
+    border-bottom: 1px solid #24304f;
   }
-  h1{
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    font-size:clamp(22px,5.4vw,38px);
-    font-weight:700;letter-spacing:.06em;
-    background:linear-gradient(180deg,var(--gold-light),var(--gold));
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;
-    line-height:1.25;
-  }
-  .hero-sub{
-    margin-top:10px;
-    font-size:13px;letter-spacing:.18em;
-    color:var(--text-dim);
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-  }
-  .hero-time{
-    margin-top:16px;
-    display:inline-block;
-    font-size:13px;
-    color:var(--text-sub);
-    border-top:1px solid var(--border);
-    padding-top:12px;
-    letter-spacing:.04em;
-  }
-  .hero-time b{color:var(--cyan);font-weight:500;}
-
-  /* ── 卡片 ── */
-  .card{
-    background:linear-gradient(180deg,var(--card-top),var(--card-bottom));
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:22px 22px 20px;
-    margin-bottom:22px;
-    box-shadow:0 8px 26px rgba(0,0,0,.35);
-  }
-  .card-head{
-    display:flex;align-items:center;gap:10px;
-    padding-bottom:14px;margin-bottom:16px;
-    border-bottom:1px solid var(--border);
-  }
-  .card-head h2{
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    font-size:clamp(16px,3.6vw,19px);
-    font-weight:600;letter-spacing:.03em;
-    color:var(--gold-light);
-  }
-  .card-head .bar{
-    width:4px;height:20px;border-radius:2px;
-    background:linear-gradient(180deg,var(--gold-light),var(--gold));
-    flex:0 0 auto;
-  }
-  .card-head.accent-cyan .bar{background:linear-gradient(180deg,#7defff,var(--cyan));}
-  .card-head.accent-purple .bar{background:linear-gradient(180deg,#c4b2ff,var(--purple));}
-  .card-head.accent-red .bar{background:linear-gradient(180deg,#ffa4a4,var(--red));}
-  .card-head.accent-green .bar{background:linear-gradient(180deg,#93f0b4,var(--green));}
-  .card-head.accent-orange .bar{background:linear-gradient(180deg,#ffc08a,var(--orange));}
-
-  .card p{color:var(--text-sub);margin-bottom:12px;text-align:justify;}
-  .card p:last-child{margin-bottom:0;}
-  .card p strong{color:var(--text-main);font-weight:500;}
-  .card p em{color:var(--gold-light);font-style:normal;}
-
-  a.src{
-    color:var(--cyan);text-decoration:none;
-    border-bottom:1px dotted rgba(56,225,255,.5);
-    transition:.15s;
-  }
-  a.src:hover{color:#9af0ff;border-bottom-color:#9af0ff;}
-
-  .tag{
-    display:inline-block;
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    font-size:11px;letter-spacing:.08em;
-    padding:2px 9px;border-radius:999px;
-    margin-right:6px;vertical-align:1px;
-    border:1px solid var(--border);
-    color:var(--text-sub);
-  }
-  .tag.gold{color:var(--gold-light);border-color:rgba(200,170,110,.5);background:rgba(200,170,110,.1);}
-  .tag.cyan{color:var(--cyan);border-color:rgba(56,225,255,.45);background:rgba(56,225,255,.08);}
-  .tag.purple{color:var(--purple);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08);}
-  .tag.red{color:var(--red);border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08);}
-  .tag.green{color:var(--green);border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08);}
-  .tag.orange{color:var(--orange);border-color:rgba(251,146,60,.45);background:rgba(251,146,60,.08);}
-
-  .divider{height:1px;background:var(--border);margin:16px 0;opacity:.7;}
-
-  .empty-note{
-    border-left:3px solid var(--border);
-    padding:10px 14px;
-    background:rgba(111,125,163,.06);
-    border-radius:0 8px 8px 0;
-    color:var(--text-dim);
-    font-size:14px;
-    margin-bottom:12px;
-  }
-  .empty-note strong{color:var(--gold);font-weight:500;}
-
-  /* ── 卡圖列 ── */
-  .legend-row{
-    display:flex;gap:14px;flex-wrap:wrap;
-    margin:14px 0 6px;
-  }
-  .legend-chip{
-    flex:1 1 100px;max-width:128px;min-width:92px;
-    text-align:center;
-  }
-  .legend-chip .frame{
-    aspect-ratio:5/7;
-    border-radius:10px;
-    border:1px solid var(--border);
-    background:
-      radial-gradient(circle at 50% 30%,rgba(200,170,110,.18),transparent 70%),
-      linear-gradient(160deg,#1b2542,#0e1425);
-    display:flex;align-items:center;justify-content:center;
-    padding:6px;
-    position:relative;
-    overflow:hidden;
-  }
-  .legend-chip .frame::after{
-    content:"";position:absolute;inset:0;
-    border:1px solid rgba(200,170,110,.18);
-    border-radius:10px;
-    pointer-events:none;
-  }
-  .legend-chip .frame img{
-    width:100%;height:100%;object-fit:contain;
-    display:block;
-  }
-  .legend-chip .cname{
-    margin-top:7px;font-size:11.5px;line-height:1.35;
-    color:var(--text-main);font-weight:500;
-  }
-  .legend-chip .cmeta{
-    font-size:10.5px;color:var(--text-dim);
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    letter-spacing:.04em;
-  }
-  .rank-badge{
-    position:absolute;top:5px;left:5px;z-index:2;
-    font-family:"Chakra Petch",sans-serif;
-    font-size:10px;font-weight:700;
-    padding:1px 6px;border-radius:5px;
-    background:linear-gradient(180deg,var(--gold-light),var(--gold));
-    color:#0b1020;
-  }
-  .rank-badge.s{background:linear-gradient(180deg,#ffe6a1,#d8b25e);}
-  .rank-badge.a{background:linear-gradient(180deg,#b6f0ff,#38c8e6);color:#06121a;}
-
-  /* ── 棒狀圖 ── */
-  .bar-chart{margin:16px 0 4px;}
-  .bar-item{
-    display:flex;align-items:center;gap:10px;
-    margin-bottom:11px;
-  }
-  .bar-item:last-child{margin-bottom:0;}
-  .bar-thumb{
-    width:34px;height:34px;flex:0 0 34px;
-    border-radius:7px;border:1px solid var(--border);
-    background:linear-gradient(160deg,#1b2542,#0e1425);
-    display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
-  }
-  .bar-thumb img{width:100%;height:100%;object-fit:contain;}
-  .bar-body{flex:1;min-width:0;}
-  .bar-label{
-    display:flex;justify-content:space-between;align-items:baseline;
-    font-size:12.5px;margin-bottom:4px;gap:8px;
-  }
-  .bar-label .nm{color:var(--text-main);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .bar-label .vl{
-    font-family:"Chakra Petch",sans-serif;font-size:12px;
-    color:var(--cyan);letter-spacing:.03em;flex:0 0 auto;
-  }
-  .bar-track{
-    height:7px;border-radius:999px;
-    background:rgba(255,255,255,.06);
-    overflow:hidden;
-  }
-  .bar-fill{
-    height:100%;border-radius:999px;
-    background:linear-gradient(90deg,rgba(200,170,110,.55),var(--gold-light));
-  }
-  .bar-fill.c{background:linear-gradient(90deg,rgba(56,225,255,.4),var(--cyan));}
-  .bar-fill.p{background:linear-gradient(90deg,rgba(167,139,250,.4),var(--purple));}
-  .bar-fill.g{background:linear-gradient(90deg,rgba(74,222,128,.4),var(--green));}
-
-  /* ── 牌組卡圖 ── */
-  .deck-block{
-    margin-bottom:18px;
-    padding:14px;
-    border:1px solid var(--border);
-    border-radius:12px;
-    background:rgba(255,255,255,.015);
-  }
-  .deck-block:last-child{margin-bottom:0;}
-  .deck-title{
-    font-family:"Chakra Petch","Noto Sans TC",sans-serif;
-    font-size:14.5px;font-weight:600;
-    color:var(--gold-light);margin-bottom:4px;
-  }
-  .deck-sub{
-    font-size:12.5px;color:var(--text-dim);margin-bottom:12px;
-  }
-  .card-art-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(74px,1fr));
-    gap:9px;
-  }
-  .card-art{
-    aspect-ratio:5/7;
-    border-radius:8px;
-    border:1px solid var(--border);
-    background:
-      radial-gradient(circle at 50% 28%,rgba(56,225,255,.14),transparent 72%),
-      linear-gradient(160deg,#1a2440,#0d1323);
-    display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
-    position:relative;
-  }
-  .card-art img{width:100%;height:100%;object-fit:contain;}
-  .card-art .lbl{
-    position:absolute;left:0;right:0;bottom:0;
-    font-size:9px;line-height:1.25;
-    text-align:center;
-    padding:3px 2px 4px;
-    color:var(--text-sub);
-    background:linear-gradient(180deg,transparent,rgba(7,10,20,.92) 42%);
-  }
-  .art-note{
-    margin-top:10px;font-size:11.5px;color:var(--text-dim);
+  .card-head h2 {
+    font-family: 'Chakra Petch', 'Noto Sans TC', sans-serif;
+    font-size: 18px; font-weight: 600; color: #f0d48a;
+    letter-spacing: .5px;
   }
 
-  @media (max-width:520px){
-    body{padding:18px 12px 44px;}
-    .card{padding:18px 16px 16px;border-radius:14px;}
-    .legend-row{gap:10px;}
-    .legend-chip{flex:1 1 88px;min-width:80px;max-width:110px;}
-    .card-art-grid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;}
-    .bar-thumb{width:28px;height:28px;flex-basis:28px;}
+  p { font-size: 14px; color: #9aa7c7; margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: #eef2ff; font-weight: 700; }
+
+  a.src {
+    color: #38e1ff; text-decoration: none; font-size: 13px;
+    border-bottom: 1px dashed rgba(56,225,255,.4);
+  }
+  a.src:hover { border-bottom-style: solid; }
+
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 2px 9px; border-radius: 6px; margin-right: 6px;
+    letter-spacing: .5px; vertical-align: middle;
+  }
+  .tag-gold { background: rgba(200,170,110,.16); color: #f0d48a; }
+  .tag-cyan { background: rgba(56,225,255,.14); color: #38e1ff; }
+  .tag-purple { background: rgba(170,120,255,.16); color: #b79cff; }
+  .tag-red { background: rgba(255,110,110,.16); color: #ff8a8a; }
+  .tag-green { background: rgba(110,230,160,.14); color: #6ee6a0; }
+  .tag-orange { background: rgba(255,170,80,.16); color: #ffb066; }
+
+  .news-item {
+    padding: 12px 0; border-bottom: 1px dashed #1c2540;
+  }
+  .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .news-item:first-child { padding-top: 0; }
+  .news-title { font-size: 15px; color: #eef2ff; font-weight: 500; margin-bottom: 4px; }
+  .news-meta { font-size: 12px; color: #6f7da3; }
+
+  .empty-state {
+    text-align: center; padding: 20px 10px;
+    color: #6f7da3; font-size: 14px;
+  }
+  .empty-state .es-title {
+    color: #c8aa6e; font-weight: 700; font-size: 15px; margin-bottom: 8px;
+  }
+
+  /* 卡圖網格 */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .lcard {
+    text-align: center;
+  }
+  .lcard .imgbox {
+    width: 100%; aspect-ratio: 5 / 7;
+    background: #0c1222; border: 1px solid #24304f;
+    border-radius: 8px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lcard .imgbox img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .lcard .imgbox .fallback {
+    font-size: 10px; color: #3d4a6e; padding: 6px; text-align: center;
+    line-height: 1.3;
+  }
+  .lcard .lname { font-size: 11px; color: #9aa7c7; margin-top: 5px; }
+  .lcard .lstat { font-size: 10px; color: #6f7da3; }
+  .lcard .lup { color: #6ee6a0; }
+  .lcard .ldown { color: #ff8a8a; }
+
+  /* 棒狀圖 */
+  .bars { margin-top: 6px; }
+  .bar-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-thumb {
+    width: 34px; flex: 0 0 34px; aspect-ratio: 5/7;
+    background: #0c1222; border: 1px solid #24304f;
+    border-radius: 5px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bar-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .bar-thumb .fallback { font-size: 8px; color: #3d4a6e; text-align: center; padding: 2px; line-height: 1.2; }
+  .bar-body { flex: 1; min-width: 0; }
+  .bar-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; margin-bottom: 3px;
+  }
+  .bar-top .bn { color: #eef2ff; }
+  .bar-top .bv { color: #f0d48a; font-weight: 700; font-family: 'Chakra Petch', sans-serif; }
+  .bar-track {
+    height: 8px; background: #0c1222; border-radius: 999px; overflow: hidden;
+    border: 1px solid #1c2540;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #38e1ff, #c8aa6e);
+  }
+
+  .note {
+    font-size: 12px; color: #6f7da3; margin-top: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 18px 15px; }
+    .card-head h2 { font-size: 16px; }
+    .card-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="topbar">
-    <a class="backlink" href="https://www.riftbound.one" target="_blank" rel="noopener">← 返回主站</a>
-    <span class="badge-live"><span class="dot"></span>DAILY INTEL</span>
-  </div>
-
-  <header class="hero">
-    <h1>RIFTBOUND TCG｜最新情報</h1>
-    <div class="hero-sub">符文戰場 · 每日情報中心</div>
-    <div class="hero-time">情報更新時間：<b>2026-12-12 12:00</b>（澳門時間）</div>
+  <header class="top">
+    <a class="top-link" href="./index.html">← 返回主站</a>
+    <h1 class="main-title">RIFTBOUND TCG｜最新情報</h1>
+    <div class="update-time">情報更新時間：<span>2026-12-13 00:00</span>（澳門時間）</div>
   </header>
 
   <!-- 1. 最新賽事戰報與 Meta 趨勢 -->
   <section class="card">
-    <div class="card-head accent-cyan"><span class="bar"></span><h2>🏆 最新賽事戰報與 Meta 趨勢</h2></div>
+    <div class="card-head"><h2>🏆 最新賽事戰報與 Meta 趨勢</h2></div>
 
-    <p><span class="tag cyan">RAD POSTBAN</span>近期賽事以 <strong>RAD POSTBAN</strong> 賽制為主軸，青島城市聯賽特別賽事與線上 Convergence V 於 2026-12-06 同日登場，其中青島主賽事規模達 1,240 人；同期間韓國、克羅地亞與新加坡亦分別舉辦區域級與漫展邀請賽，顯示亞太賽區強度持續提升。（來源：<a class="src" href="https://riftdecks.com" target="_blank" rel="noopener">riftDecks.com</a>）</p>
-
-    <div class="legend-row">
-      <div class="legend-chip">
-        <div class="frame"><span class="rank-badge">#1</span><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Seraphine_0.jpg" alt="Seraphine" loading="lazy"></div>
-        <div class="cname">Seraphine</div>
-        <div class="cmeta">7.9% · 2,149 套</div>
-      </div>
-      <div class="legend-chip">
-        <div class="frame"><span class="rank-badge">#2</span><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Evelynn_0.jpg" alt="Evelynn" loading="lazy"></div>
-        <div class="cname">Evelynn</div>
-        <div class="cmeta">7.8% · 2,114 套</div>
-      </div>
-      <div class="legend-chip">
-        <div class="frame"><span class="rank-badge">#3</span><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Riven_0.jpg" alt="Riven" loading="lazy"></div>
-        <div class="cname">Riven</div>
-        <div class="cmeta">6.8% · 1,845 套</div>
-      </div>
-      <div class="legend-chip">
-        <div class="frame"><span class="rank-badge">#4</span><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kaisa_0.jpg" alt="Kai'Sa" loading="lazy"></div>
-        <div class="cname">Kai'Sa</div>
-        <div class="cmeta">5.0% · 1,246 套</div>
-      </div>
-    </div>
-    <div class="art-note">上列為目前 Meta 使用率前四之傳奇角色與牌表數量。</div>
-
-    <div class="divider"></div>
-
-    <p><strong>週末 Meta 使用率分布</strong>（依 riftDecks 公開樣本統計）：</p>
-    <div class="bar-chart">
-      <div class="bar-item">
-        <div class="bar-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Seraphine_0.jpg" alt="Seraphine" loading="lazy"></div>
-        <div class="bar-body">
-          <div class="bar-label"><span class="nm">Seraphine</span><span class="vl">7.9%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:79%"></div></div>
-        </div>
-      </div>
-      <div class="bar-item">
-        <div class="bar-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Evelynn_0.jpg" alt="Evelynn" loading="lazy"></div>
-        <div class="bar-body">
-          <div class="bar-label"><span class="nm">Evelynn</span><span class="vl">7.8%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
-        </div>
-      </div>
-      <div class="bar-item">
-        <div class="bar-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Riven_0.jpg" alt="Riven" loading="lazy"></div>
-        <div class="bar-body">
-          <div class="bar-label"><span class="nm">Riven</span><span class="vl">6.8%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
-        </div>
-      </div>
-      <div class="bar-item">
-        <div class="bar-thumb"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kaisa_0.jpg" alt="Kai'Sa" loading="lazy"></div>
-        <div class="bar-body">
-          <div class="bar-label"><span class="nm">Kai'Sa</span><span class="vl">5.0%</span></div>
-          <div class="bar-track"><div class="bar-fill c" style="width:50%"></div></div>
-        </div>
-      </div>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-gold">Regional</span>Utrecht Regional Qualifier：Azir 不敗封王，Top 8 出現八種不同傳奇</div>
+      <p>近 2,000 名選手參賽，最終由選手 Squirtle 操作「阿茲爾」以全勝姿態奪冠。Top 8 分別為：阿茲爾、維克特、賽特、黛安娜、雷珂煞、達瑞斯、易大師、安妮，八強皆為不同傳奇，被視為當前競技環境多樣性最高的一場大型賽事。</p>
+      <div class="news-meta">來源：<a class="src" href="https://www.youtube.com/watch?v=TKppxgyVmC8" target="_blank" rel="noopener">THIS WEEK IN RIFTBOUND</a></div>
     </div>
 
-    <div class="divider"></div>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-cyan">Major</span>Riftbound Korea Major（Origins）：Park Chan 的安妮奪冠</div>
+      <p>韓國 Major 主賽事由 Park Chan 以安妮擊敗凱莎奪冠，Top 8 名單同步公開。此結果與 Utrecht 的多樣化八強相互呼應，顯示 Origins 賽季後段環境仍在持續演變。</p>
+      <div class="news-meta">來源：<a class="src" href="https://riftbound.zone/en" target="_blank" rel="noopener">Riftbound Zone</a></div>
+    </div>
 
-    <p><span class="tag green">TIER</span>Riftbound Zone 由 Team Eclipse 維護的 Tier 表（11 月 1 日更新）將 <strong>Riven</strong>、<strong>Kai'Sa</strong>、<strong>Kennen</strong> 三者並列 <em>Tier S</em>，三者皆屬中速（Midrange）體系；而 Azir、Viktor、Sett、Rek'Sai、Darius、Master Yi、Annie 等角色亦在 Utrecht 區域資格賽八強中各自出線，構成八強八種傳奇的多樣化結果。（來源：<a class="src" href="https://riftbound.zone/en" target="_blank" rel="noopener">Riftbound Zone</a>、<a class="src" href="https://www.youtube.com/watch?v=TKppxgyVmC8" target="_blank" rel="noopener">This Week in Riftbound</a>）</p>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-purple">Ban Wave</span>9 月 15 日禁限表更新：Ekko 與 Stacked Deck 遭禁</div>
+      <p>Riot 於 9 月 15 日公布兩張 Standard 與 2v2 禁卡，9 月 18 日生效：「Ekko, Recurrent」因在 Lux 牌組中形成無限連段而被禁；「Stacked Deck」則因 Kennen 主導的 Chaos 牌組過強、連續兩場 Regional Qualifier 八強過度集中而被禁。此為本年度第三波禁卡。</p>
+      <div class="news-meta">來源：<a class="src" href="https://gamertagmythras.com/blog/riftbound-tcg/riftbound-battlefields-tournament-decks" target="_blank" rel="noopener">Gamertag Mythras</a></div>
+    </div>
 
-    <p><span class="tag orange">SUPPLY</span>賽事體系方面，Riot 於 Stuttgart 區域冠軍賽前調整獎勵結構：超量閃卡傳奇改由前 58 名選秀分配，Best-Of 獎項縮減至 Unleashed、Vendetta 與 Radiance 傳奇，並改採開放牌表、明確禁止要求讓局。相關規範變動已成為選手備賽重點。（來源：<a class="src" href="https://gamertagmythras.com/blog/riftbound-tcg/riftbound-battlefields-tournament-decks" target="_blank" rel="noopener">Gamertag Mythras</a>）</p>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-orange">Meta</span>Unleashed 環境快照：十二位新傳奇與首張 Ultimate 稀有度</div>
+      <p>Unleashed 於 5 月 8 日推出，帶來 XP、Hunt、Ambush 機制與首張 Ultimate 稀有度，並新增十二位傳奇；Spiritforged 階級延續，四場 Regional Qualifier 將持續影響至 7 月的環境走向。</p>
+      <div class="news-meta">來源：<a class="src" href="https://www.riftbound.one" target="_blank" rel="noopener">Riftbound Card Database</a></div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-green">Tier</span>Riftbound Zone 環境 Tier 表（11 月 1 日更新）</div>
+      <p>由 Team Eclipse 整理的 Tier 表顯示，Riven（Midrange）、Kai'Sa（Midrange）、Kennen（Midrange）並列 Tier S，三者構成當前競技環境的主要對局軸線。</p>
+      <div class="news-meta">來源：<a class="src" href="https://riftbound.zone/en" target="_blank" rel="noopener">Riftbound Zone</a></div>
+    </div>
+
+    <div class="note">※ 上述卡圖區塊因未能取得 Riftbound 官方簡體中文版傳奇卡圖，依規則以文字呈現賽事資訊，不採用任何非官方卡圖代替。</div>
   </section>
 
   <!-- 2. 熱門新構築牌組 -->
   <section class="card">
-    <div class="card-head accent-purple"><span class="bar"></span><h2>🃏 熱門新構築牌組</h2></div>
+    <div class="card-head"><h2>🃏 熱門新構築牌組</h2></div>
 
-    <p>以下為近期賽事與 Meta 回報中表現突出的構築方向，牌表以卡圖形式呈現，僅供構築參考。</p>
-
-    <div class="deck-block">
-      <div class="deck-title">Seraphine 控制型中速</div>
-      <div class="deck-sub">目前使用率最高之傳奇；以 Seraphine 的減費與抽濾能力串接中後期節奏。</div>
-      <div class="card-art-grid">
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Seraphine_0.jpg" alt="Seraphine" loading="lazy"><span class="lbl">Seraphine</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Sona_0.jpg" alt="Sona" loading="lazy"><span class="lbl">Sona</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Orianna_0.jpg" alt="Orianna" loading="lazy"><span class="lbl">Orianna</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Zilean_0.jpg" alt="Zilean" loading="lazy"><span class="lbl">Zilean</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Lux_0.jpg" alt="Lux" loading="lazy"><span class="lbl">Lux</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Morgana_0.jpg" alt="Morgana" loading="lazy"><span class="lbl">Morgana</span></div>
-      </div>
-      <div class="art-note">示意卡圖；完整牌表請至 riftDecks 或 Riftbound Zone 之牌組頁面查閱。</div>
+    <div class="empty-state">
+      <div class="es-title">近期暫無重大更新</div>
+      <p>目前無法取得 Riftbound 官方簡體中文版之完整全卡圖牌表，依規則不以示意圖或角色圖充數，本欄目暫以基準狀態說明。</p>
     </div>
 
-    <div class="deck-block">
-      <div class="deck-title">Evelynn 侵蝕快攻</div>
-      <div class="deck-sub">以 Evelynn 的侵蝕與犧牲節奏壓縮對手回合數，對控制系牌組具壓制力。</div>
-      <div class="card-art-grid">
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Evelynn_0.jpg" alt="Evelynn" loading="lazy"><span class="lbl">Evelynn</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ahri_0.jpg" alt="Ahri" loading="lazy"><span class="lbl">Ahri</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Akali_0.jpg" alt="Akali" loading="lazy"><span class="lbl">Akali</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Katarina_0.jpg" alt="Katarina" loading="lazy"><span class="lbl">Katarina</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Elise_0.jpg" alt="Elise" loading="lazy"><span class="lbl">Elise</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Vex_0.jpg" alt="Vex" loading="lazy"><span class="lbl">Vex</span></div>
-      </div>
-      <div class="art-note">示意卡圖；完整牌表請至 riftDecks 或 Riftbound Zone 之牌組頁面查閱。</div>
-    </div>
-
-    <div class="deck-block">
-      <div class="deck-title">Riven 中速強攻</div>
-      <div class="deck-sub">Tier S 常客，以 Riven 的節奏與連段建立場面優勢，對多數中速對局勝率穩定。</div>
-      <div class="card-art-grid">
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Riven_0.jpg" alt="Riven" loading="lazy"><span class="lbl">Riven</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Yasuo_0.jpg" alt="Yasuo" loading="lazy"><span class="lbl">Yasuo</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Darius_0.jpg" alt="Darius" loading="lazy"><span class="lbl">Darius</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Sett_0.jpg" alt="Sett" loading="lazy"><span class="lbl">Sett</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Garen_0.jpg" alt="Garen" loading="lazy"><span class="lbl">Garen</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Vi_0.jpg" alt="Vi" loading="lazy"><span class="lbl">Vi</span></div>
-      </div>
-      <div class="art-note">示意卡圖；完整牌表請至 riftDecks 或 Riftbound Zone 之牌組頁面查閱。</div>
-    </div>
-
-    <div class="deck-block">
-      <div class="deck-title">Kai'Sa 咒能中速</div>
-      <div class="deck-sub">以 Kai'Sa 的咒能減費為核心，前期鋪場、中段爆發，於上海大賽曾締造高比例使用率。</div>
-      <div class="card-art-grid">
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kaisa_0.jpg" alt="Kai'Sa" loading="lazy"><span class="lbl">Kai'Sa</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kassadin_0.jpg" alt="Kassadin" loading="lazy"><span class="lbl">Kassadin</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Malzahar_0.jpg" alt="Malzahar" loading="lazy"><span class="lbl">Malzahar</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Velkoz_0.jpg" alt="Vel'Koz" loading="lazy"><span class="lbl">Vel'Koz</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Reksai_0.jpg" alt="Rek'Sai" loading="lazy"><span class="lbl">Rek'Sai</span></div>
-        <div class="card-art"><img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Khazix_0.jpg" alt="Kha'Zix" loading="lazy"><span class="lbl">Kha'Zix</span></div>
-      </div>
-      <div class="art-note">示意卡圖；完整牌表請至 riftDecks 或 Riftbound Zone 之牌組頁面查閱。</div>
-    </div>
+    <p><strong>基準現況（Origins 至 Vendetta 賽季）：</strong>競技環境由 Midrange 軸線主導，Riven、Kai'Sa、Kennen 並列 Tier S；Unleashed 加入十二位新傳奇後，Spiritforged 與 Vendetta 賽季陸續出現新的傳奇原型。9 月禁卡後，Ekko 無限連段與 Kennen Chaos 牌組退場，環境重新洗牌。</p>
+    <p><strong>賽事常客原型：</strong>Fury Mind Kai'Sa（凱莎／怒火・心靈）、Master Yi 快攻、Azir 控制、Viktor 組合技、Sett 中速、Rek'Sai 侵略、Darius 強攻、Annie 爆發。上述原型於 Utrecht 與韓國 Major 的 Top 8 反覆出現。</p>
+    <p class="note">※ 本欄目依規則不提供外部連結；牌組內容僅以文字描述現況，不以文字表格呈現牌表。</p>
   </section>
 
   <!-- 3. 官方公告、新卡情報與禁限表 -->
   <section class="card">
-    <div class="card-head accent-red"><span class="bar"></span><h2>📢 官方公告、新卡情報與禁限表</h2></div>
+    <div class="card-head"><h2>📢 官方公告、新卡情報與禁限表</h2></div>
 
-    <p><span class="tag red">BAN LIST</span>Riot 於 9 月 15 日公布兩項標準與 2v2 禁牌，9 月 18 日生效：<strong>Ekko, Recurrent</strong> 因在 Lux 牌組中形成無限連段而遭禁，<strong>Stacked Deck</strong> 則因強化 Kennen 為首的 Chaos 牌組、導致近兩場區域資格賽八強過度集中而被禁。此為年度第三波禁牌，時點安排於洛杉磯區域資格賽前一週、韓國上市同日，具明確賽季調整意圖。（來源：<a class="src" href="https://gamertagmythras.com/blog/riftbound-tcg/riftbound-battlefields-tournament-decks" target="_blank" rel="noopener">Gamertag Mythras</a>）</p>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-red">Ban List</span>2026 年第三波禁卡：Ekko, Recurrent 與 Stacked Deck</div>
+      <p>Riot 於 9 月 15 日公告，9 月 18 日生效。Ekko, Recurrent 在 Lux 牌組中可形成無限連段；Stacked Deck 則使 Kennen 主導的 Chaos 牌組在近兩場 Regional Qualifier 八強中過度集中。此波禁卡刻意安排在 RQ Los Angeles 前一週、韓國上市同日發布。</p>
+    </div>
 
-    <div class="divider"></div>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-gold">New Set</span>Vendetta 揭露季即將展開</div>
+      <p>Vendetta 新系列揭露季临近，社群關注新傳奇與競技強度平衡。官方尚未公布完整卡表，相關情報以後續官方公告為準。</p>
+    </div>
 
-    <p><span class="tag gold">SET</span>最新系列 <strong>Unleashed</strong> 已於 5 月 8 日推出，帶來 XP、Hunt、Ambush 機制與首個 Ultimate 稀有度，並新增十二位冠軍角色；Spiritforged 階層亦延續沿用。此後 <strong>Vendetta</strong> 接棒成為現行構築主環境，官方 Tier 表已多次依 Vendetta 後禁牌狀態更新，包括 10 月 3 日的禁牌後第三週版本。（來源：<a class="src" href="https://www.riftbound.one" target="_blank" rel="noopener">Riftbound Card Database</a>、<a class="src" href="https://riftbound.gg/metagame" target="_blank" rel="noopener">riftbound.gg</a>）</p>
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-cyan">Format</span>Stuttgart Regional Championship 獎勵與規則調整</div>
+      <p>Riot 於賽前三週改寫 Regional Championship 獎勵結構：Overnumbered Foil Plated Legends 改由前 58 名抽選；Best-Of 獎品縮減為 Unleashed、Vendetta 與 Radiance 傳奇；牌表改為公開；主動要求讓牌（concession）將被取消資格。</p>
+    </div>
 
-    <div class="divider"></div>
+    <div class="note">※ 本欄目無對應之官方簡中卡圖可呈現，依規則以文字說明，不附非官方連結。</div>
+  </section>
 
-    <p><span class="tag purple">EVENT</span>Stuttgart 區域冠軍賽前夕，Riot 調整獎勵發放方式，並將牌表改為公開
+  <!-- 4. 玩家社群熱門討論 -->
+  <section class="card">
+    <div class="card-head"><h2>💬 玩家社群熱門討論</h2></div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-purple">爭議</span>Master Yi 與 Yasuo 的 2v2 爭議</div>
+      <p>社群熱議 Master Yi 與 Yasuo 在 2v2 賽制中的互動強度，討論焦點集中於是否應對該組合進行限制，以及 2v2 與 Standard 是否應分開管理禁限表。</p>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-orange">市場</span>金屬傳奇卡供应與密封產品補貨問題</div>
+      <p>玩家關注金屬版本傳奇的可得性，以及密封產品（sealed product）供應與補貨節奏；部分社群認為供給不足影響新玩家入坑與賽事參與意願。</p>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-cyan">平衡</span>Aurora 強度與未來平衡調整之辯</div>
+      <p>社群持續討論 Aurora 的對局表現，並比較「賽事結果」與「真正 Tier 表」之間的差異，呼籲以更大樣本的賽事數據作為平衡依據。</p>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-green">內容</span>AI 內容與非官方爆料之界線</div>
+      <p>社群討論 AI 生成內容與非官方爆料（unofficial spoilers）對情報可信度的影響，提醒玩家以官方管道與賽事主辦單位公告為準。</p>
+    </div>
+  </section>
+
+  <!-- 5. 單卡價格波動速覽 -->
+  <section class="card">
+    <div class="card-head"><h2>💰 單卡價格波動速覽</h2></div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-gold">高價</span>Miss Fortune PSA 10 於 eBay 掛價 95,000 美元</div>
+      <p>Riftbound Zone 報導，一張 PSA 10 的 Miss Fortune 卡在 eBay 以 95,000 美元掛售，成為近期收藏市場最受關注的高價標的之一。</p>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-purple">頂級</span>Renata Glasc 金屬區域冠軍章版本掛價 50,000 美元</div>
+      <p>SFD-249/221・Spiritforged，英文・Metal・Regional Championship stamp（249/221 P），NM 或以上，由 Riftbound Zone 代售，掛價 50,000 美元。</p>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title"><span class="tag tag-cyan">觀察</span>Azir 賽事用件、Master Yi  staple 與高階 Poro 受關注</div>
+      <p>隨著 Azir 於 Utrecht 奪冠，其賽事用件與 Master Yi 常用卡、異圖怪物卡、頂級 Poro、Ultimate 卡，以及 Viktor、Sett、Rek'Sai、Darius 等突破性牌組之關鍵卡，均為近期競技與收藏市場的觀察重點。</p>
+    </div>
+
+    <p class="note">※ 上述價格為報導時之掛價，非成交價；實際行情依平台與卡況而異。</p>
+  </section>
+
+</div>
+</body>
+</html>
